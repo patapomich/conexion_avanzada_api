@@ -1,6 +1,7 @@
 package com.example.conexion_avanzada_api;
 
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -35,8 +36,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+        StrictMode.setThreadPolicy(policy);
         setContentView(R.layout.activity_main);
-
         listView = findViewById(R.id.listViewProductos);
         cargarProductos();
         txtProducto = findViewById(R.id.txtProducto);
@@ -44,12 +46,12 @@ public class MainActivity extends AppCompatActivity {
         txtUnidad = findViewById(R.id.txtUnidad);
         txtCategoria = findViewById(R.id.txtCategoria);
         btnAgregar = findViewById(R.id.btnAgregar);
-        btnAgregar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                agregarProducto();
-            }
-        });
+        //btnAgregar.setOnClickListener(new View.OnClickListener() {
+         //   @Override
+         //   public void onClick(View view) {
+          //      agregarProducto();
+           // }
+        //});
 
     }
 
